@@ -16,6 +16,7 @@ A later phase adds an "office view" that animates sprites for each agent working
 - `state/`: pipeline state + `approvals.md` inbox (autonomy, see `docs/autonomy.md`); `projects/`: built products; `/tick` runs one autonomous step
 - `scripts/`: helpers (`log_event.py` writes run events; `serve_office.py` local live server; `export_runs.py` mirrors runs to the office page; see `docs/live.md`); `runs/`: flow run logs; `docs/orchestration.md`: how `/run-flow` works
 
+- `content/`: the Content department (Muse, Ink, Lens, Proof, Pulse; drafts only); `docs/departments/content.md`, `flows/content-pipeline.md`
 - `trading/`: the Trading department (Ledger, paper only); `docs/departments/trading.md`
 
 ## Conventions

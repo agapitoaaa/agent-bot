@@ -1,0 +1,396 @@
+<title>Gloamway Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a faux Windows desktop; the game is the thin strip above the taskbar. Panels sit below as the "open window". */
+:root{
+  --bg:#f1eff4; --panel:#ffffff; --ink:#1d1b26; --mute:#6a657a; --line:#dcd8e6;
+  --glow:#e08a1e; --glow2:#b8650a; --good:#2f8f5b; --bad:#c2413a;
+  --r-common:#7b7788; --r-magic:#2d6fd6; --r-rare:#b8860b; --r-unique:#c2410c;
+  --desk1:#2a2650; --desk2:#5b3a6e;
+  --f-d:'Fraunces',Georgia,serif; --f-b:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14121c; --panel:#1e1b2a; --ink:#ece9f4; --mute:#9a95ad; --line:#322e44;
+  --glow:#ffb347; --glow2:#ffcf8a; --good:#5fd49a; --bad:#ff7b72;
+  --r-common:#a9a4ba; --r-magic:#6fa3ff; --r-rare:#f0c040; --r-unique:#ff8a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14121c; --panel:#1e1b2a; --ink:#ece9f4; --mute:#9a95ad; --line:#322e44;
+  --glow:#ffb347; --glow2:#ffcf8a; --good:#5fd49a; --bad:#ff7b72;
+  --r-common:#a9a4ba; --r-magic:#6fa3ff; --r-rare:#f0c040; --r-unique:#ff8a4c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-b);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:600 28px/1.1 var(--f-d);margin:0;text-wrap:balance}
+h2{font:600 15px/1.2 var(--f-d);margin:0 0 8px;letter-spacing:.02em}
+.sub{color:var(--mute);margin:4px 0 0;max-width:70ch}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}
+.desktop{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--desk1),var(--desk2));position:relative}
+.win{position:absolute;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.win i{display:block;height:14px;background:rgba(255,255,255,.1);border-radius:6px 6px 0 0}
+.win b{display:block;height:5px;margin:7px 9px;background:rgba(255,255,255,.12);border-radius:3px}
+.deskarea{height:150px;position:relative}
+.strip{display:block;width:100%;height:auto;aspect-ratio:1200/150;transition:transform .5s ease,opacity .4s ease}
+.strip.hid{transform:translateY(60px);opacity:0}
+.taskbar{height:34px;background:rgba(14,12,26,.82);display:flex;align-items:center;gap:8px;padding:0 10px;color:#cfcbe0;font-size:12px}
+.taskbar span.ic{width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,.18)}
+.taskbar .clk{margin-left:auto;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar>div{height:100%;background:var(--glow);width:0;transition:width .15s}
+.bar.hp>div{background:var(--good)} .bar.en>div{background:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.stats div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:2px 0}
+.stats span:first-child{color:var(--mute)}
+button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--glow)} button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+button.on{background:var(--glow);color:#1b1206;border-color:var(--glow)}
+button:disabled{opacity:.45;cursor:default}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.slot{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;min-height:62px;min-width:0}
+.slot .nm{font-weight:600}
+.aff{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:360px;overflow:auto}
+.it{border:1px solid var(--line);border-left-width:4px;border-radius:7px;padding:6px 8px;cursor:pointer;min-width:0;text-align:left}
+.it:hover{background:var(--bg)}
+.r0{border-left-color:var(--r-common)}.r1{border-left-color:var(--r-magic)}.r2{border-left-color:var(--r-rare)}.r3{border-left-color:var(--r-unique)}
+.n0{color:var(--r-common)}.n1{color:var(--r-magic)}.n2{color:var(--r-rare)}.n3{color:var(--r-unique)}
+.log{height:150px;overflow:auto;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.log div{padding:1px 0}
+.log .l3{color:var(--r-unique);font-weight:600}.log .l2{color:var(--r-rare)}
+.toast{background:var(--panel);border:1px solid var(--glow);border-radius:10px;padding:12px 14px}
+.note{font-size:12.5px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+label{display:flex;gap:6px;align-items:center}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header>
+    <div class="tag">Playable prototype · Gloamway</div>
+    <h1>Gloamway: the strip</h1>
+    <p class="sub">Wick and Gel patrol the road above your taskbar and fight on their own. Loot drops with random affixes. You steer: gear, upgrades, when to push the boss. Progress saves in this browser and keeps going while you are away.</p>
+  </header>
+
+  <div id="offline" class="toast" hidden></div>
+
+  <div class="desktop">
+    <div class="deskarea" aria-hidden="true">
+      <div class="win" style="left:4%;top:14px;width:30%;height:100px"><i></i><b style="width:70%"></b><b style="width:50%"></b><b style="width:80%"></b></div>
+      <div class="win" style="left:38%;top:30px;width:26%;height:84px"><i></i><b style="width:60%"></b><b style="width:85%"></b></div>
+      <div class="win" style="left:68%;top:10px;width:28%;height:104px"><i></i><b style="width:40%"></b><b style="width:75%"></b><b style="width:55%"></b></div>
+    </div>
+    <canvas id="strip" class="strip" aria-label="Wick and Gel walking along the road and fighting monsters"></canvas>
+    <div class="taskbar" aria-hidden="true"><span class="ic"></span><span class="ic"></span><span class="ic"></span><span class="ic"></span><span class="clk" id="clk">12:00</span></div>
+  </div>
+
+  <div class="row" style="margin-top:-4px">
+    <div class="btns" style="margin:0">
+      <button id="bSpeed">Speed x1</button>
+      <button id="bPush" class="on">Auto-push: on</button>
+      <button id="bFull">Simulate fullscreen app</button>
+      <label class="tag" for="filter">Keep loot
+        <select id="filter"><option value="0">all</option><option value="1" selected>magic and up</option><option value="2">rare and up</option></select></label>
+      <label class="tag"><input type="checkbox" id="autoeq" checked> auto-equip upgrades</label>
+    </div>
+    <div class="btns" style="margin:0"><button id="bReset">Reset save</button></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Wick</h2>
+      <div class="row"><span id="lvl">Level 1</span><span id="zn" class="tag"></span></div>
+      <div class="bar en" style="margin-top:6px"><div id="xpbar"></div></div>
+      <div class="row" style="margin-top:8px"><span class="tag">Health</span><span id="hptxt" class="aff"></span></div>
+      <div class="bar hp"><div id="hpbar" style="width:100%"></div></div>
+      <div class="row" style="margin-top:8px"><span class="tag" id="stg">Stage</span><span class="aff" id="stgtxt"></span></div>
+      <div class="bar"><div id="stbar"></div></div>
+      <div class="stats" id="stats"></div>
+      <div class="btns">
+        <button id="bUpGel"></button>
+        <button id="bUpOil"></button>
+        <button id="bBoss">Challenge boss</button>
+      </div>
+      <p class="note" style="margin-top:12px">Gold: <b id="gold">0</b>. Flare (Wick's active) fires on its own every few seconds; Gel heals Wick or bursts for damage.</p>
+    </section>
+
+    <section class="card">
+      <h2>Equipped</h2>
+      <div id="eq"></div>
+      <h2 style="margin-top:12px">Log</h2>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section class="card">
+      <h2>Bag <span class="aff" id="bagcount"></span></h2>
+      <div class="bag" id="bag"></div>
+      <div class="btns"><button id="bSell">Sell all non-upgrades</button></div>
+      <p class="note" style="margin-top:10px">Click an item to equip it. Uniques are fixed designs, which is the part that would be tradable on Steam later. Random affixes would stay local.</p>
+    </section>
+  </div>
+
+  <p class="note">This is a browser mock of the core loop to judge feel and pacing. The real game is a Godot desktop app with a click-through strip window, which this page cannot show. All numbers are untested placeholders. Zone and boss names come from the design doc; art is drawn in code.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SAVE='gloamway-proto-v1';
+var ZONES=[
+ {n:'Hearthside Verge',boss:'Old Wicker',c:['#3a2d5c','#e9a15a'],mob:['Gloomling','Wild Jelly','Gloom Moth'],ground:'#2b2440',kind:0},
+ {n:'Mossbottle Marsh',boss:'Queen Gloop',c:['#1f3b4a','#d7a15d'],mob:['Marsh Frog','Feral Jelly','Bog Wisp'],ground:'#1e3036',kind:1},
+ {n:'Candlewood',boss:'The Wax Stag',c:['#40284a','#f0b25e'],mob:['Waxling','Thornwild','Candle Wisp'],ground:'#2f2036',kind:2},
+ {n:'Brassgear Hollow',boss:'The Mainspring',c:['#3b3340','#e6b96b'],mob:['Cog Beetle','Spark Imp','Tin Sentry'],ground:'#2e2a34',kind:3},
+ {n:'Cinder Quarry',boss:'Foreman Slag',c:['#4a2630','#ff9a52'],mob:['Magma Jelly','Ember Mite','Slag Crawler'],ground:'#2f1c22',kind:4},
+ {n:'Frostbell Pass',boss:'Lady Rime',c:['#27385a','#bfe0ff'],mob:['Frost Jelly','Rime Wolf','Bell Wraith'],ground:'#222d44',kind:5}
+];
+var SLOTS=['staff','coat','scarf','charm'];
+var SLOTN={staff:'Lantern-staff',coat:'Coat',scarf:'Scarf',charm:'Charm'};
+var AFF={atk:'Attack',hp:'Health',def:'Defense',crit:'Crit %',spd:'Attack speed %',luck:'Loot luck %',gold:'Gold %'};
+var BASE={staff:'atk',coat:'hp',scarf:'spd',charm:'luck'};
+var RN=['Common','Magic','Rare','Unique'];
+var PRE={staff:['Wooden','Brass','Gilded','Ember'],coat:['Wool','Quilted','Oiled','Dusk'],scarf:['Knit','Silk','Woven','Glow'],charm:['Tin','Bone','Glass','Star']};
+var UNIQ=[
+ {id:'u1',slot:'staff',name:'Hearthkeeper',fx:{atk:1.5,crit:6},desc:'The first lamp, never out.'},
+ {id:'u2',slot:'coat',name:'Gloam Mantle',fx:{hp:1.6,def:1.4},desc:'Dusk sits easy on it.'},
+ {id:'u3',slot:'scarf',name:'Long Way Home',fx:{spd:22,luck:14},desc:'Always one more mile.'},
+ {id:'u4',slot:'charm',name:'Gel’s Marble',fx:{luck:30,gold:25},desc:'Warm, and slightly sticky.'}
+];
+function rnd(a,b){return a+Math.random()*(b-a)}
+function ri(a,b){return Math.floor(rnd(a,b+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function fmt(n){n=Math.floor(n);if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e4)return (n/1e3).toFixed(1)+'k';return ''+n}
+
+var G;
+function fresh(){return {lv:1,xp:0,gold:0,zone:0,stage:1,kills:0,bag:[],eq:{},gelLv:1,oil:0,kills_total:0,push:true,speed:1,filter:1,autoeq:true,t:Date.now(),uid:1,maxZone:0}}
+function load(){try{var s=localStorage.getItem(SAVE);if(s){var o=JSON.parse(s);var f=fresh();for(var k in f)if(!(k in o))o[k]=f[k];return o}}catch(e){}return fresh()}
+function save(){try{G.t=Date.now();localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
+
+/* ---------- derived stats ---------- */
+function gear(){var s={atk:0,hp:0,def:0,crit:0,spd:0,luck:0,gold:0};
+  SLOTS.forEach(function(sl){var it=G.eq[sl];if(!it)return;it.aff.forEach(function(a){s[a.k]+=a.v})});return s}
+function stats(){var g=gear(),L=G.lv;
+  return {atk:(5+1.6*L)*(1+0.0)+g.atk, maxhp:50+9*L+g.hp, def:L*0.35+g.def, crit:5+g.crit, aspd:(1+0.1*G.oil)*(1+g.spd/100),
+    luck:g.luck, goldp:g.gold}}
+function need(L){return Math.floor(24*Math.pow(1.17,L-1))}
+function eLvl(){return G.zone*8+G.stage}
+function eHp(l,boss){return 14*Math.pow(1.19,l-1)*(boss?7:1)}
+function eAtk(l,boss){return 3.2*Math.pow(1.15,l-1)*(boss?1.5:1)}
+function gelCost(){return Math.floor(30*Math.pow(1.42,G.gelLv-1))}
+function oilCost(){return Math.floor(45*Math.pow(1.6,G.oil))}
+
+/* ---------- loot ---------- */
+function score(it,s){return it.aff.reduce(function(t,a){var w={atk:3,hp:.5,def:2,crit:2,spd:3,luck:1,gold:1}[a.k];return t+a.v*w},0)}
+function roll(ilv,boss){
+  var r=Math.random(),luck=stats().luck/100,ur=boss?0.12:0.012*(1+luck),rr=0.09*(1+luck)+(boss?.35:0),mr=0.32;
+  var rar=r<ur?3:r<ur+rr?2:r<ur+rr+mr?1:0;
+  var sl=pick(SLOTS),sc=Math.pow(1.13,ilv);
+  if(rar===3){var u=pick(UNIQ);sl=u.slot;var aff=[];for(var k in u.fx){var v=u.fx[k];aff.push({k:k,v:(k==='atk'||k==='hp'||k==='def')?Math.round(v*3.2*sc*(k==='hp'?9:1)):v})}
+    return {id:G.uid++,slot:sl,rar:3,ilv:ilv,name:u.name,aff:aff,desc:u.desc}}
+  var b=BASE[sl],base=b==='atk'?2.2*sc:b==='hp'?22*sc:b==='spd'?4+ilv*.12:4+ilv*.2;
+  var aff=[{k:b,v:Math.round(base*rnd(.85,1.15))}];
+  var n=[0,ri(1,2),ri(3,4)][rar]||0,pool=['atk','hp','def','crit','spd','luck','gold'].filter(function(x){return x!==b});
+  for(var i=0;i<n&&pool.length;i++){var k=pool.splice(ri(0,pool.length-1),1)[0];
+    var val=k==='atk'?1.5*sc:k==='hp'?14*sc:k==='def'?1.1*sc:k==='crit'?rnd(2,6):k==='spd'?rnd(3,9):k==='luck'?rnd(5,16):rnd(5,14);
+    aff.push({k:k,v:Math.max(1,Math.round(val*rnd(.8,1.2)*(1+(rar-1)*.25)))})}
+  var nm=pick(PRE[sl])+' '+SLOTN[sl];
+  return {id:G.uid++,slot:sl,rar:rar,ilv:ilv,name:nm,aff:aff}
+}
+function itHTML(it,extra){return '<div class="nm n'+it.rar+'">'+it.name+'</div><div class="aff">'+RN[it.rar]+' · '+SLOTN[it.slot]+' · iL'+it.ilv+(extra||'')+'</div>'+
+  it.aff.map(function(a){return '<div class="aff">+'+a.v+' '+AFF[a.k]+'</div>'}).join('')+(it.desc?'<div class="aff"><i>'+it.desc+'</i></div>':'')}
+function sellVal(it){return Math.floor(4*Math.pow(1.13,it.ilv)*(1+it.rar*1.8))}
+function log(t,c){var L=$('log'),d=document.createElement('div');d.className=c||'';d.textContent=t;L.appendChild(d);while(L.children.length>60)L.removeChild(L.firstChild);L.scrollTop=1e9}
+function addLoot(it,quiet){
+  var cur=G.eq[it.slot];
+  if(G.autoeq&&(!cur||score(it)>score(cur)*1.02)){if(cur)G.gold+=sellVal(cur);G.eq[it.slot]=it;log('Equipped '+it.name+' ('+RN[it.rar]+')','l'+it.rar);return 'eq'}
+  if(it.rar<G.filter){G.gold+=sellVal(it);return 'sold'}
+  if(G.bag.length>=24){var w=0;G.bag.forEach(function(x,i){if(score(x)<score(G.bag[w]))w=i});G.gold+=sellVal(G.bag[w]);G.bag.splice(w,1)}
+  G.bag.push(it);if(!quiet)log('Found '+it.name+' ('+RN[it.rar]+')','l'+it.rar);return 'bag'}
+
+/* ---------- combat sim ---------- */
+var S={hp:1,e:null,walk:0,scroll:0,wcd:0,ecd:0,flare:3,gel:4,down:0,spawn:.5,fx:[],orbs:[],bossReq:false,gelHit:0,flareT:0,wx:260};
+function stg(){return G.stage===10}
+function spawn(){var z=ZONES[G.zone%ZONES.length],boss=stg()&&G.kills>=0&&S.bossReq,l=eLvl();
+  var nm=boss?z.boss:pick(z.mob);
+  S.e={x:1320,boss:boss,name:nm,hp:eHp(l,boss),max:eHp(l,boss),atk:eAtk(l,boss),l:l,kind:boss?9:ri(0,2),flash:0,col:z.c[1],bob:Math.random()*6}}
+function goStage(){S.bossReq=false;S.e=null}
+function killE(){
+  var e=S.e,l=e.l,s=stats();
+  var xp=6*Math.pow(1.16,l-1)*(e.boss?6:1),g=2.2*Math.pow(1.14,l-1)*(e.boss?6:1)*(1+s.goldp/100);
+  G.xp+=xp;G.gold+=g;G.kills_total++;
+  fx(e.x,118,'+'+fmt(g)+'g','#ffd166');
+  var chance=Math.min(.9,.3*(1+s.luck/100))+(e.boss?1:0),drops=0;
+  if(Math.random()<chance){var it=roll(l,e.boss);var how=addLoot(it);S.orbs.push({x:e.x,y:120,c:['#aaa','#6fa3ff','#f0c040','#ff8a4c'][it.rar],t:0,big:it.rar>=2})
+    if(it.rar===3)fx(e.x,90,'UNIQUE: '+it.name,'#ff8a4c')}
+  while(G.xp>=need(G.lv)){G.xp-=need(G.lv);G.lv++;log('Wick reached level '+G.lv+'.');S.hp=stats().maxhp;fx(S.wx,60,'Level up!','#9be39b')}
+  if(e.boss){log(ZONES[G.zone%ZONES.length].boss+' is down. The beacon lights.','l2');G.zone++;G.maxZone=Math.max(G.maxZone,G.zone);G.stage=1;G.kills=0;if(G.zone>=ZONES.length)log('Past the last beacon: the dusk deepens (endless).')}
+  else{G.kills++;if(G.kills>=4){G.kills=0;if(G.stage<10){G.stage++;if(G.stage===10)log('Boss ahead: '+ZONES[G.zone%ZONES.length].boss+(G.push?'':' (auto-push off, click Challenge boss)'))}}}
+  S.e=null;S.spawn=.5;
+  if(stg()&&G.push)S.bossReq=true;
+}
+function fx(x,y,t,c){S.fx.push({x:x,y:y,t:t,c:c,a:1})}
+function step(dt){
+  var s=stats(),z=ZONES[G.zone%ZONES.length];
+  if(S.hp>s.maxhp)S.hp=s.maxhp;
+  if(S.down>0){S.down-=dt;S.hp=s.maxhp*(1-S.down/3);if(S.down<=0){S.hp=s.maxhp;log('Wick gets back up.')}return}
+  if(!S.e){S.spawn-=dt;S.walk=1;S.scroll+=60*dt;if(S.spawn<=0){if(stg()&&!S.bossReq){/* wait: farm stage 10 mobs until boss challenged */} spawn()}
+    S.hp=Math.min(s.maxhp,S.hp+s.maxhp*.02*dt);return}
+  var e=S.e;
+  if(e.x>S.wx+92){e.x-=(60+40)*dt;S.scroll+=60*dt;S.walk=1;return}
+  S.walk=0;
+  S.wcd-=dt*s.aspd;S.ecd-=dt;S.flare-=dt;S.gel-=dt;
+  if(S.wcd<=0){S.wcd=.9;var crit=Math.random()*100<s.crit,d=s.atk*(crit?2:1)*rnd(.9,1.1);e.hp-=d;e.flash=.12;fx(e.x,100,fmt(d)+(crit?'!':''),crit?'#ffd166':'#fff');S.wFlick=.15}
+  if(S.flare<=0){S.flare=4.5;var d2=s.atk*3;e.hp-=d2;S.flareT=.35;fx(e.x,80,fmt(d2),'#ffb347')}
+  if(S.gel<=0){S.gel=3.6;S.gelHit=.3;if(S.hp<s.maxhp*.6){var h=s.maxhp*(.08+.01*G.gelLv);S.hp=Math.min(s.maxhp,S.hp+h);fx(S.wx-60,100,'+'+fmt(h),'#7be0a0')}else{var d3=s.atk*(.8+.18*G.gelLv);e.hp-=d3;fx(e.x,130,fmt(d3),'#9be39b')}}
+  if(S.ecd<=0){S.ecd=1.15;var dm=Math.max(e.atk*.25,e.atk-s.def)*rnd(.9,1.1);S.hp-=dm;S.hurt=.15;fx(S.wx,92,'-'+fmt(dm),'#ff7b72')}
+  if(e.hp<=0){killE();return}
+  if(S.hp<=0){S.down=3;S.e=null;S.bossReq=false;G.kills=0;log('Wick fainted'+(stg()?' at the boss. Back to farming.':'.'),'l1');if(stg()){G.stage=9}S.spawn=1}
+}
+function advance(dt){var n=Math.ceil(dt/.05);for(var i=0;i<n;i++)step(dt/n)}
+
+/* ---------- offline ---------- */
+function offline(){
+  var gap=(Date.now()-G.t)/1000;if(gap<60||!(G.t>0))return;
+  gap=Math.min(gap,8*3600);var s=stats(),l=eLvl();
+  var ttk=eHp(l,false)/(s.atk*s.aspd/.9*1.15+s.atk*.25),dmg=eAtk(l,false)*(ttk/1.15);
+  var survive=dmg<s.maxhp*.9; if(!survive){return}
+  var cyc=ttk+1.4,kills=Math.floor(gap/cyc*.5),b0=G.lv,g0=G.gold,x0=G.xp,bag0=G.bag.length;
+  var xp=6*Math.pow(1.16,l-1)*kills,gd=2.2*Math.pow(1.14,l-1)*kills*(1+s.goldp/100);
+  G.xp+=xp;G.gold+=gd;G.kills_total+=kills;
+  var drops=Math.min(Math.floor(kills*.3),40),up=0;
+  for(var i=0;i<drops;i++){var r=addLoot(roll(l,false),true);if(r==='eq')up++}
+  while(G.xp>=need(G.lv)){G.xp-=need(G.lv);G.lv++}
+  var m=Math.floor(gap/60),t=$('offline');t.hidden=false;
+  t.innerHTML='<b>While you were away ('+(m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m')+'):</b> ~'+fmt(kills)+' kills at half speed, +'+fmt(gd)+' gold, '+(G.lv-b0)+' level'+(G.lv-b0===1?'':'s')+', '+drops+' drops'+(up?', '+up+' upgrades auto-equipped':'')+'. <button id="offX">Dismiss</button>';
+  $('offX').onclick=function(){t.hidden=true};
+}
+
+/* ---------- rendering ---------- */
+var cv=$('strip'),cx=cv.getContext('2d'),W=1200,H=150,DPR=1;
+function fit(){DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR}
+function blob(x,y,rw,rh,col,sq){cx.fillStyle=col;cx.beginPath();cx.ellipse(x,y,rw*(1+sq),rh*(1-sq),0,0,7);cx.fill()}
+function drawWick(x,y,t,walk,hurt){
+  var bob=walk?Math.abs(Math.sin(t*9))*3:Math.sin(t*2)*1;y-=bob;
+  var leg=walk?Math.sin(t*9)*5:0;
+  cx.fillStyle='#2a2036';cx.fillRect(x-7+leg*.5,y,5,12);cx.fillRect(x+2-leg*.5,y,5,12);
+  cx.fillStyle=hurt?'#ff9a9a':'#4b3a78';cx.beginPath();cx.roundRect(x-12,y-24,24,28,6);cx.fill();   // coat
+  cx.fillStyle='#d9503b';cx.beginPath();cx.roundRect(x-12,y-26,24,6,3);cx.fill();                    // scarf
+  cx.fillRect(x-14-Math.sin(t*6)*2,y-24,6,4);
+  cx.fillStyle='#f4d6b4';cx.beginPath();cx.arc(x,y-38,13,0,7);cx.fill();                              // head
+  cx.fillStyle='#3a2a52';cx.beginPath();cx.arc(x,y-42,13,Math.PI,0);cx.fill();cx.fillRect(x-15,y-44,30,4); // hat
+  cx.fillStyle='#fff';cx.fillRect(x+3,y-39,4,5);cx.fillRect(x-7,y-39,4,5);cx.fillStyle='#222';cx.fillRect(x+5,y-37,2,3);cx.fillRect(x-5,y-37,2,3);
+  // staff + lantern
+  var sw=S.wFlick>0?-18:0;cx.strokeStyle='#8a5a2b';cx.lineWidth=3;cx.beginPath();cx.moveTo(x+14,y+6);cx.lineTo(x+22+sw*.2,y-34);cx.stroke();
+  var lx=x+22+sw*.2,ly=y-38,gl=cx.createRadialGradient(lx,ly,2,lx,ly,S.flareT>0?90:34);
+  gl.addColorStop(0,'rgba(255,200,90,.95)');gl.addColorStop(1,'rgba(255,170,60,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(lx,ly,S.flareT>0?90:34,0,7);cx.fill();
+  cx.fillStyle='#ffd27a';cx.fillRect(lx-4,ly-5,8,10);
+}
+function drawGel(x,y,t,walk){
+  var sq=walk?Math.sin(t*9+1)*.12:Math.sin(t*2.5)*.05;if(S.gelHit>0)sq=-.25;
+  blob(x,y+14,22,5,'rgba(0,0,0,.25)',0);
+  blob(x,y,17,13,'#7be0a0',sq);cx.fillStyle='rgba(255,255,255,.45)';cx.beginPath();cx.ellipse(x-6,y-6,5,3,-.5,0,7);cx.fill();
+  cx.fillStyle='#173b2a';cx.fillRect(x+3,y-3,3,5);cx.fillRect(x+9,y-3,3,5);
+}
+function drawEnemy(e,t){
+  var x=e.x,y=108+Math.sin(t*3+e.bob)*3,k=e.kind,c=e.col,s=e.boss?2.1:1;
+  if(e.flash>0)c='#ffffff';
+  cx.save();cx.translate(x,y);cx.scale(s,s);
+  blob(0,16,20,5,'rgba(0,0,0,.25)',0);
+  var g=cx.createRadialGradient(0,0,2,0,0,34);g.addColorStop(0,c+'66');g.addColorStop(1,'transparent');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,34,0,7);cx.fill();
+  cx.fillStyle=e.flash>0?'#fff':'#1a1526';
+  if(k===0){cx.beginPath();cx.ellipse(0,0,15,13,0,0,7);cx.fill();cx.fillStyle='#1a1526';cx.beginPath();cx.moveTo(-14,8);cx.lineTo(-24,16);cx.lineTo(-6,12);cx.fill()}
+  else if(k===1){cx.beginPath();cx.ellipse(0,0,10,9,0,0,7);cx.fill();var f=Math.sin(t*14)*8;cx.beginPath();cx.ellipse(-14,-4+f*.3,12,6,-.6,0,7);cx.ellipse(14,-4+f*.3,12,6,.6,0,7);cx.fill()}
+  else {cx.beginPath();cx.moveTo(-14,12);cx.lineTo(-9,-10);cx.lineTo(-3,2);cx.lineTo(0,-14);cx.lineTo(3,2);cx.lineTo(9,-10);cx.lineTo(14,12);cx.closePath();cx.fill()}
+  if(k===9){cx.fillStyle='#1a1526';cx.beginPath();cx.arc(0,0,16,0,7);cx.fill();cx.fillRect(-18,-18,6,12);cx.fillRect(12,-18,6,12)}
+  cx.fillStyle=c;cx.fillRect(-7,-4,4,5);cx.fillRect(3,-4,4,5);
+  cx.restore();
+  // hp bar
+  var w=e.boss?90:44;cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(x-w/2,y-(e.boss?52:30),w,5);cx.fillStyle=e.boss?'#ff8a4c':'#ff7b72';cx.fillRect(x-w/2,y-(e.boss?52:30),w*Math.max(0,e.hp/e.max),5);
+  if(e.boss){cx.fillStyle='#fff';cx.font='600 12px Inter,sans-serif';cx.textAlign='center';cx.fillText(e.name,x,y-58)}
+}
+function drawWorld(t){
+  var z=ZONES[G.zone%ZONES.length],sc=S.scroll;
+  var gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,z.c[0]);gr.addColorStop(1,z.c[1]);cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+  cx.fillStyle='rgba(255,255,255,.7)';for(var i=0;i<26;i++){var sx=((i*97+13)%W),sy=(i*37)%60;cx.globalAlpha=.3+.4*Math.abs(Math.sin(t+i));cx.fillRect(sx,sy,2,2)}cx.globalAlpha=1;
+  // far hills
+  cx.fillStyle='rgba(20,15,40,.55)';cx.beginPath();cx.moveTo(0,H);for(var x=0;x<=W;x+=20){cx.lineTo(x,92-Math.sin((x+sc*.15)/90)*14-Math.sin((x+sc*.15)/37)*5)}cx.lineTo(W,H);cx.fill();
+  cx.fillStyle='rgba(20,15,40,.8)';cx.beginPath();cx.moveTo(0,H);for(x=0;x<=W;x+=20){cx.lineTo(x,112-Math.sin((x+sc*.4)/60)*9)}cx.lineTo(W,H);cx.fill();
+  // road
+  cx.fillStyle=z.ground;cx.fillRect(0,128,W,22);cx.fillStyle='rgba(255,255,255,.07)';cx.fillRect(0,128,W,2);
+  // lamp posts
+  var sp=260,off=sc%sp;for(var p=-1;p<6;p++){var lx=p*sp-off+130,idx=Math.floor((sc/sp))+p,near=Math.abs(lx-S.wx)<220||true;
+    cx.fillStyle='#17121f';cx.fillRect(lx-2,60,4,70);cx.fillRect(lx-7,56,14,5);
+    var gg=cx.createRadialGradient(lx,70,2,lx,70,70);gg.addColorStop(0,'rgba(255,205,110,.55)');gg.addColorStop(1,'rgba(255,205,110,0)');cx.fillStyle=gg;cx.beginPath();cx.arc(lx,70,70,0,7);cx.fill();
+    cx.fillStyle='#ffd27a';cx.fillRect(lx-3,63,6,8)}
+}
+var T=0,last=performance.now();
+function draw(){
+  var t=T;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+  drawWorld(t);
+  var wy=128-6;
+  if(S.down>0){cx.save();cx.translate(S.wx,wy+8);cx.rotate(-1.4);drawWick(0,0,t,0,0);cx.restore()}else drawWick(S.wx,wy,t,S.walk&&!S.e||S.walk,S.hurt>0);
+  var gx=S.wx-52-(S.walk?Math.sin(t*9)*3:0);drawGel(gx,wy-4-(S.walk?Math.abs(Math.sin(t*9+1))*5:0),t,S.walk);
+  if(S.e)drawEnemy(S.e,t);
+  S.orbs.forEach(function(o){cx.fillStyle=o.c;cx.globalAlpha=1-o.t/1.2;cx.beginPath();cx.arc(o.x+(S.wx-o.x)*o.t/1.2,o.y-Math.sin(o.t/1.2*3.14)*40,o.big?6:4,0,7);cx.fill();cx.globalAlpha=1});
+  cx.textAlign='center';cx.font='600 12px Inter,sans-serif';
+  S.fx.forEach(function(f){cx.globalAlpha=Math.max(0,f.a);cx.fillStyle='#000';cx.fillText(f.t,f.x+1,f.y+1);cx.fillStyle=f.c;cx.fillText(f.t,f.x,f.y);cx.globalAlpha=1});
+  // HUD in strip
+  var s=stats();cx.textAlign='left';cx.font='600 11px Inter,sans-serif';cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(8,6,230,18);
+  cx.fillStyle='#fff';cx.fillText(ZONES[G.zone%ZONES.length].n+'  ·  Stage '+G.stage+'/10  ·  Lv '+G.lv,14,19);
+  cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(W-128,6,120,18);cx.fillStyle='#ffd166';cx.textAlign='right';cx.fillText(fmt(G.gold)+' gold',W-14,19);
+}
+function tickVisual(dt){
+  S.fx.forEach(function(f){f.y-=22*dt;f.a-=dt*.9});S.fx=S.fx.filter(function(f){return f.a>0});
+  S.orbs.forEach(function(o){o.t+=dt});S.orbs=S.orbs.filter(function(o){return o.t<1.2});
+  if(S.e&&S.e.flash>0)S.e.flash-=dt;['wFlick','flareT','gelHit','hurt'].forEach(function(k){if(S[k]>0)S[k]-=dt})}
+
+/* ---------- UI ---------- */
+function ui(){
+  var s=stats(),z=ZONES[G.zone%ZONES.length];
+  $('lvl').textContent='Level '+G.lv;$('zn').textContent=z.n+(G.zone>=ZONES.length?' (endless '+(G.zone-ZONES.length+1)+')':'');
+  $('xpbar').style.width=(G.xp/need(G.lv)*100)+'%';
+  $('hptxt').textContent=fmt(Math.max(0,S.hp))+' / '+fmt(s.maxhp);$('hpbar').style.width=Math.max(0,S.hp/s.maxhp*100)+'%';
+  $('stg').textContent='Stage '+G.stage+' of 10';$('stgtxt').textContent=stg()?'Boss: '+z.boss:G.kills+' / 4 kills';
+  $('stbar').style.width=(stg()?100:(G.stage-1)*10+G.kills*2.5)+'%';
+  $('stats').innerHTML=[['Attack',fmt(s.atk)],['Health',fmt(s.maxhp)],['Defense',fmt(s.def)],['Crit',s.crit.toFixed(0)+'%'],['Atk speed',s.aspd.toFixed(2)+'x'],['Loot luck',s.luck.toFixed(0)+'%'],['Kills',fmt(G.kills_total)],['Enemy lvl',eLvl()]].map(function(r){return '<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('');
+  $('gold').textContent=fmt(G.gold);
+  var bg=$('bUpGel');bg.textContent='Gel lv '+G.gelLv+' → '+(G.gelLv+1)+' ('+fmt(gelCost())+'g)';bg.disabled=G.gold<gelCost();
+  var bo=$('bUpOil');bo.textContent='Lamp oil '+G.oil+' → '+(G.oil+1)+' ('+fmt(oilCost())+'g)';bo.disabled=G.gold<oilCost();
+  $('bBoss').disabled=!(stg()&&!S.bossReq&&!S.down>0&&!(S.e&&S.e.boss));
+  $('eq').innerHTML=SLOTS.map(function(sl){var it=G.eq[sl];return '<div class="slot">'+(it?itHTML(it):'<span class="tag">'+SLOTN[sl]+'</span><div class="aff">empty</div>')+'</div>'}).join('');
+  $('bag').innerHTML='';$('bagcount').textContent='('+G.bag.length+'/24)';
+  G.bag.forEach(function(it,i){var cur=G.eq[it.slot],up=!cur||score(it)>score(cur);var d=document.createElement('button');d.className='it r'+it.rar;d.innerHTML=itHTML(it,up?' · <b style="color:var(--good)">upgrade</b>':'');
+    d.onclick=function(){var old=G.eq[it.slot];G.eq[it.slot]=it;G.bag.splice(i,1);if(old)G.bag.push(old);S.hp=Math.min(S.hp,stats().maxhp);ui();save()};$('bag').appendChild(d)});
+  $('bSpeed').textContent='Speed x'+G.speed;$('bPush').textContent='Auto-push: '+(G.push?'on':'off');$('bPush').className=G.push?'on':'';
+}
+$('bUpGel').onclick=function(){var c=gelCost();if(G.gold>=c){G.gold-=c;G.gelLv++;log('Gel grows stronger (lv '+G.gelLv+').');ui();save()}};
+$('bUpOil').onclick=function(){var c=oilCost();if(G.gold>=c){G.gold-=c;G.oil++;log('Lamp oil refined: faster swings.');ui();save()}};
+$('bBoss').onclick=function(){if(stg()){S.bossReq=true;if(S.e&&!S.e.boss)S.e=null;S.spawn=.2;ui()}};
+$('bSpeed').onclick=function(){G.speed=G.speed===1?4:G.speed===4?10:1;ui()};
+$('bPush').onclick=function(){G.push=!G.push;if(G.push&&stg())S.bossReq=true;ui()};
+$('filter').onchange=function(){G.filter=+this.value};
+$('autoeq').onchange=function(){G.autoeq=this.checked};
+$('bSell').onclick=function(){var keep=[],sold=0;G.bag.forEach(function(it){var cur=G.eq[it.slot];if(!cur||score(it)>score(cur))keep.push(it);else{G.gold+=sellVal(it);sold++}});G.bag=keep;log('Sold '+sold+' items.');ui();save()};
+$('bFull').onclick=function(){var s=$('strip');s.classList.add('hid');this.textContent='Fullscreen app open (strip hidden)…';var b=this;setTimeout(function(){s.classList.remove('hid');b.textContent='Simulate fullscreen app'},3500)};
+$('bReset').onclick=function(){try{localStorage.removeItem(SAVE)}catch(e){}G=fresh();S.hp=stats().maxhp;S.e=null;$('log').innerHTML='';log('New game.');ui()};
+
+/* ---------- boot ---------- */
+G=load();fit();offline();$('filter').value=G.filter;$('autoeq').checked=G.autoeq;
+S.hp=stats().maxhp;if(stg()&&G.push)S.bossReq=true;
+log('Wick and Gel set out along the Gloamway.');
+function clk(){var d=new Date();$('clk').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}clk();setInterval(clk,15000);
+var acc=0,uiT=0,saveT=0;
+function frame(now){var dt=Math.min(.25,(now-last)/1000);last=now;
+  if(!document.hidden){var sd=dt*G.speed;T+=dt;advance(sd);tickVisual(dt*G.speed>.1?dt:dt)}
+  else advance(Math.min(sd||0,0));
+  draw();uiT+=dt;saveT+=dt;if(uiT>.25){uiT=0;ui()}if(saveT>5){saveT=0;save()}
+  requestAnimationFrame(frame)}
+window.addEventListener('beforeunload',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+window.__G=function(){return {G:G,S:S}};
+ui();requestAnimationFrame(frame);
+})();
+</script>
