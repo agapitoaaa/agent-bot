@@ -86,3 +86,9 @@ Request format (appended by `/tick`):
 - Asked: 2026-12-03T07:10:00Z
 - Summary: Nova's research (content/youtube-revenue-research.md). Ads need the Partner Program (500-1,000 subs plus watch hours; check Studio > Earn for the Philippines), and about 89% of 1,000-sub channels earn $0 from ads (vendor data). Biggest risk for an AI-run channel is YouTube's inauthentic/repetitive-content rule. Options: A Gloamway devlog + idle/ARPG dev (recommended: revenue via game wishlists, authentic material); B code-animated evergreen explainers (faceless, higher RPM, crowded, policy risk); C JS/browser-game dev tutorials (reuses our prototype code). Approving only picks a direction; Muse then writes the channel plan and first briefs. Nothing is posted, created or spent; you own the channel account.
 - Decision:
+
+### A13: plan | Content department: let it upload to YouTube on its own
+- Status: open
+- Asked: 2026-12-03T07:40:00Z
+- Summary: Uploader is built and tested (scripts/youtube_upload.py; dry run by default; guards: Proof PASS, synthetic-media declaration, 2/day cap, kill switch, privacy ceiling in content/upload-policy.json, credentials only from environment secrets). It cannot run until YOU do the one-time setup in docs/youtube-setup.md (channel, Google Cloud OAuth, run youtube_auth.py on your laptop, store 3 secrets). Options: private (recommended until the first videos are checked), unlisted, public (fully autonomous publishing after Proof PASS). Public needs the API audit (reported) and means videos go live without you seeing them first.
+- Decision:

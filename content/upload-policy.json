@@ -1,0 +1,12 @@
+{
+  "_comment": "Owner-controlled. The uploader refuses anything outside these limits. Agents must not edit this file; changes go through an approval.",
+  "enabled": true,
+  "kill_switch": false,
+  "max_privacy": "private",
+  "max_uploads_per_day": 2,
+  "require_review_pass": true,
+  "require_synthetic_flag_declared": true,
+  "allowed_categories": ["20", "27", "28"],
+  "min_title_len": 8,
+  "max_title_len": 100
+}

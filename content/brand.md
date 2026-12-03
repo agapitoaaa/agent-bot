@@ -13,7 +13,7 @@ Idle/ARPG players, desktop-companion fans, anime and slime fans, indie-dev follo
 ## Channels (owner to confirm; accounts are the owner's)
 | Channel | Format | Cadence | Status |
 |---|---|---|---|
-| **YouTube (long-form + Shorts)** | 6-12 min videos plus Shorts | 1 long + 2 Shorts/week target | PRIMARY, owner creates and owns the channel |
+| **YouTube (long-form + Shorts)** | 6-12 min videos plus Shorts | 1 long + 2 Shorts/week target | PRIMARY. Owner creates the channel and does the one-time login authorization; the department uploads through the guarded uploader |
 | Short video (TikTok/Reels) | 15-45s gameplay loops + devlog | 2/week | not set up |
 | X / Bluesky | devlog posts, GIFs | 3/week | not set up |
 | Steam page / news | capsule text, announcements | when real | not yet (needs Steam account, owner only) |
