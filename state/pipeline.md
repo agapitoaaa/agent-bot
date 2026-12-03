@@ -17,3 +17,4 @@ Maintained by `/tick`. One active project at a time.
 - 2026-11-24: A8 answered (scope C). Project game-slime-strip-20261124 (projects/slime-strip). Plan written; plan sign-off A9 open.
 - 2026-11-24: Full Gloamway pitch (design + production plan) ready for the owner's review: A10 open. A9 (Slime Strip plan) superseded if A10 approved.
 - 2026-12-03: A10 approved (Gloamway go). A9 parked/superseded. Project game-gloamway (projects/gloamway) starts at M0. Subagent delegation was denied by the auto-mode classifier this tick, so M0 headless prep (T0-1, T0-2, T0-8, T0-9) is NOT done; next tick should do it. Hard stop: Windows machine (A11 open).
+- 2026-12-03 (tick 2): A11 applied (owner has a Windows machine; M0 spike can start). A12 answered 'changes': channel NOT tied to the game; focus on YouTube Shorts with AI content; Nova scouting -> content/ai-shorts-research.md, then a new channel request. M0 headless prep delegation denied by classifier again: A13 opened.
