@@ -181,7 +181,6 @@
 <circle cx="1957" cy="775" r="2.3" fill="#ffe2a8" opacity="0.40"/>
 <circle cx="529" cy="457" r="3.1" fill="#ffe2a8" opacity="0.24"/>
 <g text-anchor="middle" font-family="Inter Display, Inter, sans-serif">
-<text x="1280.0" y="690" font-size="150" font-weight="200" letter-spacing="38" fill="#fff6e0" style="paint-order:stroke" stroke="#1a1030" stroke-opacity=".35" stroke-width="2">DUSK LABS</text>
-<rect x="1220.0" y="728" width="120" height="3" fill="#ffb35e"/>
-<text x="1280.0" y="800" font-size="42" font-weight="400" letter-spacing="6" fill="#ffe2b8" opacity=".95">AI tools and agents, actually tested.</text></g>
+<text x="1280.0" y="745" font-size="140" font-weight="300" letter-spacing="34" fill="#fff6e0">DUSK LABS</text>
+</g>
 <rect x="0" y="780" width="2560" height="200" fill="url(#hz)"/><rect width="2560" height="1440" fill="url(#vig)"/><rect width="2560" height="1440" filter="url(#grain)"/></svg>
