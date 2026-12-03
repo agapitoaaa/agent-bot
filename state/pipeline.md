@@ -20,3 +20,4 @@ Maintained by `/tick`. One active project at a time.
 - 2026-12-03 (tick 2): A11 applied (owner has a Windows machine; M0 spike can start). A12 answered 'changes': channel NOT tied to the game; focus on YouTube Shorts with AI content; Nova scouting -> content/ai-shorts-research.md, then a new channel request. M0 headless prep delegation denied by classifier again: A13 opened.
 - 2026-12-03 (tick 2, end): A12 'changes' done: Nova wrote content/ai-shorts-research.md; A14 (pick AI Shorts angles) opened. Waiting on A13 (M0 prep delegation) and A14; A11 applied.
 - 2026-12-03 (tick 3): A13 answered (owner runs M0 prep from chat). A14 approved angle 1; Muse writing channel plan + briefs. A15 chose public; policy ceiling left private pending A16.
+- 2026-12-03 (tick 3, end): Muse wrote content/ai-shorts-channel-plan.md + 3 briefs; A17 (review) open. Waiting on A16, A17 and the owner's recordings; M0 prep awaits a chat session (A13).
