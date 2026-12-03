@@ -1,6 +1,6 @@
 # Brand and channels (owner edits this; the team reads it first)
 
-**Primary goal (owner, 2026-12-03): the YouTube channel is a revenue source.** Niche pending (approval A12). Research: `content/youtube-revenue-research.md`. Other channels below only support the YouTube channel.
+**Primary goal (owner, 2026-12-03): the YouTube channel is a revenue source.** Channel name: **Dusk Labs** (owner, 2026-12-03). Angle pending (A14). Research: `content/youtube-revenue-research.md`. Other channels below only support the YouTube channel.
 
 Status: DRAFT by the team, awaiting the owner's changes. Nothing here is posted anywhere yet.
 
