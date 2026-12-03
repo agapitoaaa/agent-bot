@@ -80,3 +80,9 @@ Request format (appended by `/tick`):
 - Asked: 2026-12-03T06:35:00Z
 - Summary: A10 approved Gloamway. M0 headless prep (engine pin, headless core proof, strip spec, test matrix) can proceed here, but the window spike needs your Windows machine (ideally 2 monitors) to run a short checklist. Tell us when it is available. Nothing is built, spent or published. Also pending, defaults apply: cut line approved as written, price placeholder $7.99, Steam spend deferred, Unity fallback = ask first, art budget $0.
 - Decision:
+
+### A12: plan | YouTube channel for revenue: pick the niche
+- Status: open
+- Asked: 2026-12-03T07:10:00Z
+- Summary: Nova's research (content/youtube-revenue-research.md). Ads need the Partner Program (500-1,000 subs plus watch hours; check Studio > Earn for the Philippines), and about 89% of 1,000-sub channels earn $0 from ads (vendor data). Biggest risk for an AI-run channel is YouTube's inauthentic/repetitive-content rule. Options: A Gloamway devlog + idle/ARPG dev (recommended: revenue via game wishlists, authentic material); B code-animated evergreen explainers (faceless, higher RPM, crowded, policy risk); C JS/browser-game dev tutorials (reuses our prototype code). Approving only picks a direction; Muse then writes the channel plan and first briefs. Nothing is posted, created or spent; you own the channel account.
+- Decision:

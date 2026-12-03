@@ -11,4 +11,5 @@
   7. Owner posts (or approves a specific scheduled post). Later, Pulse (measure) writes results into `content/analytics/`, feeding Muse.
 - **Handoffs**: files under `content/`; the orchestrator relays `QUESTIONS FOR` blocks.
 - **Done when**: the post package is READY and the owner has either posted it or parked it; results measured within a week of posting.
+- **YouTube specifics**: Muse's brief includes title/thumbnail concepts, a retention outline (hook in 15s) and the revenue purpose (wishlist, subs, watch time). Pulse's package is an upload sheet (title, description, chapters, tags, thumbnail, captions, disclosure settings, pinned comment). Proof checks the inauthentic-content and disclosure rules.
 - **Hard rules**: no agent posts, schedules on a live account, or spends money. See `docs/departments/content.md`.
