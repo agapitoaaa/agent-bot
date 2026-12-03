@@ -106,13 +106,13 @@ Request format (appended by `/tick`):
 - Decision: approve; chosen = public (answered 2026-12-03T06:35:02Z via office panel). Tick note: uploader cannot run until the owner completes docs/youtube-setup.md. content/upload-policy.json is owner-controlled and was NOT edited this tick (max_privacy stays private) - see A16.
 
 ### A16: plan | Confirm: raise the upload privacy ceiling to public?
-- Status: open
+- Status: answered
 - Asked: 2026-12-03T07:55:00Z
 - Summary: You chose 'public' on A15 (fully autonomous publishing after Proof PASS). content/upload-policy.json says agents must not edit it, and a scheduled run should not widen a publishing limit unattended, so max_privacy is still 'private'. Nothing can upload anyway until you finish docs/youtube-setup.md. Approve = you (or a chat session) set max_privacy to public once the first private videos look good. Recommended: keep private for the first 3-5 videos.
-- Decision:
+- Decision: approve; chosen = public (answered 2026-12-03T06:37:49Z via office panel). Tick note: content/upload-policy.json is owner-controlled ("agents must not edit") and a scheduled run does not widen a publishing limit unattended, so max_privacy is STILL private. To apply, a chat session with the owner present edits the file. Nothing can upload anyway until docs/youtube-setup.md is done.
 
 ### A17: plan | AI Shorts channel plan + 3 draft briefs: review
-- Status: open
+- Status: answered
 - Asked: 2026-12-03T08:00:00Z
 - Summary: Muse's plan (content/ai-shorts-channel-plan.md) and 3 draft briefs (content/briefs/: ai-agent-chore-timer, three-prompts-failed-one-worked, same-question-four-ais-checked). 2 Shorts/week from one batched owner recording session; every video needs your real screen capture and results, free tools only. Flags: brand.md's Gloamway voice doesn't fit (separate voice proposed, brand.md untouched); YouTube's own policy page and each tool's terms on publishing outputs not yet read. First step for you: the 10-minute live check of Shorts feed and Google Trends. Approve = Ink may script the briefs once you supply captures; nothing is posted or spent.
-- Decision:
+- Decision: approve (answered 2026-12-03T06:38:05Z via office panel). Tick note: Ink scripts the briefs once the owner supplies real screen captures/results; none yet, so nothing to script.
