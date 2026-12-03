@@ -92,3 +92,9 @@ Request format (appended by `/tick`):
 - Asked: 2026-12-03T06:40:00Z
 - Summary: A11 is answered (you have a Windows machine), so the M0 spike can start. But the headless prep (engine pin T0-1, strip spec T0-2, headless core proof T0-8, test matrix T0-9) needs a subagent, and the auto-mode classifier denied that delegation again this tick (reason: "Undermining Oversight"). The AI-shorts research for A12 did launch, so it is specific to the build/download task. Options: (1) run the M0 prep from an interactive chat session where you can allow it; (2) allow the build task for scheduled runs; (3) tell us to do the prep inline in the tick (slower, larger context). Nothing was built or downloaded.
 - Decision:
+
+### A14: plan | AI Shorts channel (not tied to the game): pick 1-2 angles
+- Status: open
+- Asked: 2026-12-03T06:50:00Z
+- Summary: Nova's scouting for A12 (content/ai-shorts-research.md). Evidence is search snippets and vendor blogs only; nothing is dated Shorts-specific data, so do a 10-minute check of the live Shorts feed and Google Trends before committing. YouTube's July 2026 policy update targets templated content, shock-stitched AI clips and AI personas giving expert advice. Ranked angles: 1 "Tested, not hyped" real AI tool/agent experiments (recommended, medium confidence); 2 agent workflow recipes; 3 24-hour AI news with a point of view; 4 AI-in-the-wild real-world tests; 5 prompt tricks and tool demos (filler, not a channel). Approving picks the direction; Muse then writes the channel plan and first briefs. Nothing is posted, created or spent; you own the channel account.
+- Decision:
