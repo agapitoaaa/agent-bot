@@ -99,7 +99,7 @@ Request format (appended by `/tick`):
 - Summary: Nova's scouting for A12 (content/ai-shorts-research.md). Evidence is search snippets and vendor blogs only; nothing is dated Shorts-specific data, so do a 10-minute check of the live Shorts feed and Google Trends before committing. YouTube's July 2026 policy update targets templated content, shock-stitched AI clips and AI personas giving expert advice. Ranked angles: 1 "Tested, not hyped" real AI tool/agent experiments (recommended, medium confidence); 2 agent workflow recipes; 3 24-hour AI news with a point of view; 4 AI-in-the-wild real-world tests; 5 prompt tricks and tool demos (filler, not a channel). Approving picks the direction; Muse then writes the channel plan and first briefs. Nothing is posted, created or spent; you own the channel account.
 - Decision:
 
-### A13: plan | Content department: let it upload to YouTube on its own
+### A15: plan | Content department: let it upload to YouTube on its own
 - Status: open
 - Asked: 2026-12-03T07:40:00Z
 - Summary: Uploader is built and tested (scripts/youtube_upload.py; dry run by default; guards: Proof PASS, synthetic-media declaration, 2/day cap, kill switch, privacy ceiling in content/upload-policy.json, credentials only from environment secrets). It cannot run until YOU do the one-time setup in docs/youtube-setup.md (channel, Google Cloud OAuth, run youtube_auth.py on your laptop, store 3 secrets). Options: private (recommended until the first videos are checked), unlisted, public (fully autonomous publishing after Proof PASS). Public needs the API audit (reported) and means videos go live without you seeing them first.
