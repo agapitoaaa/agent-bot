@@ -76,15 +76,27 @@ Request format (appended by `/tick`):
 - Decision: approve; chosen = go (Gloamway, accepted as direction; answered 2026-12-03T06:22:24Z via office panel)
 
 ### A11: plan | Gloamway M0: Windows test machine needed (hard stop)
-- Status: open
+- Status: answered
 - Asked: 2026-12-03T06:35:00Z
 - Summary: A10 approved Gloamway. M0 headless prep (engine pin, headless core proof, strip spec, test matrix) can proceed here, but the window spike needs your Windows machine (ideally 2 monitors) to run a short checklist. Tell us when it is available. Nothing is built, spent or published. Also pending, defaults apply: cut line approved as written, price placeholder $7.99, Steam spend deferred, Unity fallback = ask first, art budget $0.
-- Decision:
+- Decision: approve; chosen = ready (I have a Windows machine) (answered 2026-12-03T06:28:29Z via office panel)
 
 ### A12: plan | YouTube channel for revenue: pick the niche
-- Status: open
+- Status: answered
 - Asked: 2026-12-03T07:10:00Z
 - Summary: Nova's research (content/youtube-revenue-research.md). Ads need the Partner Program (500-1,000 subs plus watch hours; check Studio > Earn for the Philippines), and about 89% of 1,000-sub channels earn $0 from ads (vendor data). Biggest risk for an AI-run channel is YouTube's inauthentic/repetitive-content rule. Options: A Gloamway devlog + idle/ARPG dev (recommended: revenue via game wishlists, authentic material); B code-animated evergreen explainers (faceless, higher RPM, crowded, policy risk); C JS/browser-game dev tutorials (reuses our prototype code). Approving only picks a direction; Muse then writes the channel plan and first briefs. Nothing is posted, created or spent; you own the channel account.
+- Decision: changes: scour the internet for some AI content. The content page won't be related to the game for now. We will be focusing on short vids in YouTube. (answered 2026-12-03T06:31:27Z via office panel)
+
+### A13: escalation | Gloamway M0 headless prep keeps getting blocked (delegation denied)
+- Status: open
+- Asked: 2026-12-03T06:40:00Z
+- Summary: A11 is answered (you have a Windows machine), so the M0 spike can start. But the headless prep (engine pin T0-1, strip spec T0-2, headless core proof T0-8, test matrix T0-9) needs a subagent, and the auto-mode classifier denied that delegation again this tick (reason: "Undermining Oversight"). The AI-shorts research for A12 did launch, so it is specific to the build/download task. Options: (1) run the M0 prep from an interactive chat session where you can allow it; (2) allow the build task for scheduled runs; (3) tell us to do the prep inline in the tick (slower, larger context). Nothing was built or downloaded.
+- Decision:
+
+### A14: plan | AI Shorts channel (not tied to the game): pick 1-2 angles
+- Status: open
+- Asked: 2026-12-03T06:50:00Z
+- Summary: Nova's scouting for A12 (content/ai-shorts-research.md). Evidence is search snippets and vendor blogs only; nothing is dated Shorts-specific data, so do a 10-minute check of the live Shorts feed and Google Trends before committing. YouTube's July 2026 policy update targets templated content, shock-stitched AI clips and AI personas giving expert advice. Ranked angles: 1 "Tested, not hyped" real AI tool/agent experiments (recommended, medium confidence); 2 agent workflow recipes; 3 24-hour AI news with a point of view; 4 AI-in-the-wild real-world tests; 5 prompt tricks and tool demos (filler, not a channel). Approving picks the direction; Muse then writes the channel plan and first briefs. Nothing is posted, created or spent; you own the channel account.
 - Decision:
 
 ### A13: plan | Content department: let it upload to YouTube on its own
